@@ -3,6 +3,7 @@
 
     <application
         android:label="Mapeador"
+        android:icon="@drawable/ic_launcher"
         android:theme="@android:style/Theme.DeviceDefault">
 
         <activity
