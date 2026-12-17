@@ -24,6 +24,17 @@ class TouchService : AccessibilityService() {
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {}
 
     override fun onInterrupt() {}
+        override fun onKeyEvent(event: android.view.KeyEvent): Boolean {
+        // só reage quando as bolinhas estão na tela
+        if (alvo == null) return false
+        if (event.keyCode == android.view.KeyEvent.KEYCODE_F) {
+            if (event.action == android.view.KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+                disparar()
+            }
+            return true
+        }
+        return false
+    }
 
     fun tap(x: Float, y: Float) {
         val path = Path().apply { moveTo(x, y) }
