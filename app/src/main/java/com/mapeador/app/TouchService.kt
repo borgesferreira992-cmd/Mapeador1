@@ -40,7 +40,17 @@ class TouchService : AccessibilityService() {
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {}
 
-    override fun onInterrupt() {}
+    override fun onInterrupt() {}    override fun onKeyEvent(event: android.view.KeyEvent): Boolean {
+        // só reage quando as bolinhas estão na tela
+        if (alvo == null) return false
+        if (event.keyCode == android.view.KeyEvent.KEYCODE_F) {
+            if (event.action == android.view.KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+                disparar()
+            }
+            return true
+        }
+        return false
+    }
 
     fun alternar() {
         if (alvo == null) mostrar() else esconder()
